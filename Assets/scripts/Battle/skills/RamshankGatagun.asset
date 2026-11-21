@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RamshankGatagun
   m_EditorClassIdentifier: 
   skillName: Gatagun
-  power: 2
+  power: 4
   attackingStat: 2
   defendStat: 4
   targetType: 3
@@ -25,5 +25,6 @@ MonoBehaviour:
   tags: 288
   intents: 1
   damageType: 1
+  skillTip: 
   effects:
   - {fileID: 11400000, guid: 247f53ecbf247c447ae00fba34007f99, type: 2}

@@ -14,8 +14,10 @@ public class GiveStatus : SkillEffect
 
     public override void Apply(Combatant user, List<Combatant> targets, Skill skill, SkillContext skillctx)
     {
-        if(affectTarget)
+        if(!affectTarget)
         {
+            targets = new List<Combatant>{user};
+        }
             foreach(Combatant target in targets){
             StatusEffect newStatus = Instantiate(statusPrefab);
             StatusContext ctx = new StatusContext(user, target, newStatus);
@@ -33,26 +35,7 @@ public class GiveStatus : SkillEffect
             return;
         }
             target.ApplyStatus(ctx);
-            }
-        }
-        else
-        {
-            StatusEffect newStatus = Instantiate(statusPrefab);
-            StatusContext ctx = new StatusContext(user, user, newStatus);
-
-            BattleManager.Instance.modifierManager.Broadcast(HookType.StatusModify, ctx);
-
-            if (UnityEngine.Random.value >= chance)
-        {
-            Debug.Log($"{user.character.characterName} {newStatus.Name} missed!");
-            return;
-        }
-            if (ctx.cancelled)
-        {
-            Debug.Log($"{user.character.characterName} {newStatus.Name} was denied!");
-            return;
-        }
-            user.ApplyStatus(ctx);
+            
         }
     }
 }

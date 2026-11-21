@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterName: Hanpa
   isPlayerControlled: 0
-  baseMaxHP: 40
+  baseMaxHP: 50
   baseStrength: 14
   baseMagic: 3
   baseDefense: 9
@@ -26,5 +26,6 @@ MonoBehaviour:
   maxSP: 15
   skills:
   - {fileID: 11400000, guid: 1452950e2e8ad5540accc297db25f204, type: 2}
+  - {fileID: 11400000, guid: f4da89e0b9e579f44ac967f27544bd3d, type: 2}
   passives:
   - {fileID: 11400000, guid: 7180671fd1ee61344b3f0dd799820e4f, type: 2}

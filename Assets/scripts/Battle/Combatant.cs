@@ -201,10 +201,27 @@ public class Combatant
     
     bool wasAlive = IsAlive();
     
+    int blocked = Mathf.Min(currentShield, ctx.finalDamage);
     BattleManager.Instance.modifierManager.Broadcast(HookType.BeforeDamage, ctx);
+    ctx.blockedDamage+=blocked;
+    currentShield-= blocked;
+    if(currentShield <= 0)
+        {
+            ShieldEnd();
+        }
     //applies damage
+    
     if(ctx.attacker != ctx.target){
-    BattleManager.Instance.AddMessage($"{ctx.attacker.character.characterName} dealt {ctx.finalDamage-ctx.blockedDamage} to {ctx.target.character.characterName}");
+        if(ctx.blockedDamage >0)
+            {
+                BattleManager.Instance.AddMessage($"{character.characterName} blocked"
+                +$" {ctx.blockedDamage} damage and took {ctx.finalDamage-ctx.blockedDamage} from {ctx.attacker.character.characterName}");
+                
+            }
+            else{
+    BattleManager.Instance.AddMessage($"{ctx.attacker.character.characterName} dealt"
+        + $" {ctx.finalDamage-ctx.blockedDamage} to {ctx.target.character.characterName}");
+            }
     }
     currentHP -= ctx.finalDamage- ctx.blockedDamage;
     if (currentHP < 0)
@@ -342,6 +359,46 @@ public class Combatant
             );
     }
 
+    public void ModifyShield(ShieldContext shield)
+    {
+        bool shieldChanged = false;
+        if(shield.finalShield >currentShield)
+        {
+            currentShield = shield.finalShield;
+            shieldChanged = true;
+        }
+        if(shield.Duration > shieldDuration)
+        {
+            shieldDuration = shield.Duration;
+            shieldChanged = true;
+        }
+        if(shieldChanged)
+        {
+
+            BattleManager.Instance.modifierManager.Broadcast(HookType.ShieldApplied, shield);
+        }
+    }
+
+    public void TickShield()
+    {
+        if (currentShield <= 0)
+        return;
+
+        shieldDuration-=1;
+        if(shieldDuration <=0)
+        {
+            ShieldEnd();
+        }
+    }
+
+    public void ShieldEnd()
+    {
+        currentShield = 0;
+        shieldDuration = 0;
+        UnitContext unit = new UnitContext(this);
+        BattleManager.Instance.battleUI.RefreshCombatHUD();
+        BattleManager.Instance.modifierManager.Broadcast(HookType.ShieldEnd, unit);
+    }
     public void ApplyStatus(StatusContext ctx)
     {
     ctx.status.owner = ctx.attacker;

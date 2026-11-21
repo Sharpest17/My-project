@@ -115,8 +115,8 @@ public static class BattleMath
         scaling
         *(1+ctx.outShield)
         *(1+ctx.inShield)
-        *(1+.2f*(ctx.count+ctx.countMod));
-        Debug.Log($"count: {ctx.count+ctx.countMod}, scaling stat: {ctx.scaling}, scaling stat value: {scaling}");
+        *(1+.2f*(ctx.power+ctx.powerMod));
+        Debug.Log($"count: {ctx.power+ctx.powerMod}, scaling stat: {ctx.scaling}, scaling stat value: {scaling}");
 
         ctx.finalShield = Mathf.RoundToInt(finalShield);
     }

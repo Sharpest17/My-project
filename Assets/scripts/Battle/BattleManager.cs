@@ -218,6 +218,7 @@ public void StartTurn(Combatant current)
     modifierManager.Broadcast(HookType.TurnStart,ctx);
     turnCount++;
     current.TickStatuses(DurationType.TurnStart);
+    current.TickShield();
     ClearAllStatuses();
 
     if (!current.IsAlive())

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterName: Jane
   isPlayerControlled: 1
-  baseMaxHP: 10
+  baseMaxHP: 50
   baseStrength: 1
   baseMagic: 11
   baseDefense: 3
@@ -28,5 +28,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f858d8031c630b94f86a0c62c031d5eb, type: 2}
   - {fileID: 11400000, guid: e7654c55d1c4325409252ec5a003e225, type: 2}
   - {fileID: 11400000, guid: 857d37786cf62df4299a17d847a326d1, type: 2}
+  - {fileID: 11400000, guid: 02198d67957c15b499223fc75ec73922, type: 2}
   passives:
   - {fileID: 11400000, guid: 5b02f28e87cc6e146bba2cebe5fd0307, type: 2}

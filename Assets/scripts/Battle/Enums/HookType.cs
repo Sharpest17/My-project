@@ -30,6 +30,9 @@ public enum HookType
     StatusApplied,
     StatusRefreshed,
 
+    ShieldApplied,
+    ShieldEnd,
+
     ModifySkillCost,
 
     ModifyTargets,

@@ -23,6 +23,10 @@ public class CombatantHud : MonoBehaviour
         hpText.text =
         $"{combatant.currentHP}/" +
         $"{combatant.GetModifiedStat(StatType.MaxHP)}";
+        if(combatant.currentShield >0)
+        {
+            hpText.text += $" + {combatant.currentShield}";
+        }
 
         spText.text =
         $"{combatant.currentSP}/"+

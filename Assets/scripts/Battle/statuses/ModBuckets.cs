@@ -115,7 +115,7 @@ public class ModBuckets : StatusEffect
             {
                 if((incoming && shieldCtx.target ==holder) ||(outgoing && shieldCtx.attacker == holder))
                 {
-                shieldCtx.countMod += countMod;
+                shieldCtx.powerMod += countMod;
                 if(shieldCtx.target == holder)
                         {
                             shieldCtx.inShield += inShield;

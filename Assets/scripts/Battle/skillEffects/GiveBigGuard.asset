@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statusPrefab: {fileID: 11400000, guid: be764abf1cf94a8478cb6517a2c98525, type: 2}
   chance: 1
+  affectTarget: 1

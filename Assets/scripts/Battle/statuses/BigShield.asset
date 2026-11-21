@@ -17,9 +17,7 @@ MonoBehaviour:
   Name: Shield
   baseDuration: 1
   duration: 1
-  durationType: 0
+  durationType: 1
   count: 10
   IsExpired: 0
-  shieldValue: 0
   statType: 1
-  originalShield: 0

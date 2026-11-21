@@ -26,5 +26,5 @@ MonoBehaviour:
   maxSP: 0
   skills:
   - {fileID: 11400000, guid: d09d2af76a38ef04192b4aa0390916b3, type: 2}
-  - {fileID: 11400000, guid: 11c2658b697f16344a150b7be0b392d0, type: 2}
+  - {fileID: 11400000, guid: 11a1617249018f14092908c41f7843b0, type: 2}
   passives: []

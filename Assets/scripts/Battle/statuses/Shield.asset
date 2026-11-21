@@ -15,11 +15,9 @@ MonoBehaviour:
   hooks: 
   tags: 
   Name: Shield
-  baseDuration: 5
-  duration: 5
-  durationType: 0
+  baseDuration: 1
+  duration: 1
+  durationType: 1
   count: 5
   IsExpired: 0
-  shieldValue: 0
   statType: 1
-  originalShield: 0
