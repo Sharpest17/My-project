@@ -17,14 +17,14 @@ MonoBehaviour:
   attackingStat: 0
   defendStat: 0
   targetType: 0
-  actionValueMultiplier: 1
+  actionValueMultiplier: 0.75
   baseHit: 0
   baseCrit: 0
   spCost: 0
   tpCost: 0
   tags: 0
-  intents: 2
+  intents: 0
   damageType: 0
-  skillTip: 
+  skillTip: wait, generates 1 tp
   effects:
-  - {fileID: 11400000, guid: 6c9f1f1806f8751478d746762453cb9e, type: 2}
+  - {fileID: 11400000, guid: 0dbb008debd6eba409bd72a03291c1ef, type: 2}

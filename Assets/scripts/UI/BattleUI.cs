@@ -36,6 +36,8 @@ public class BattleUI : MonoBehaviour
     public Combatant currentCombatant;  
 
     public Skill selectedSkill;
+
+    public Skill WaitAction;
     
     public List<Combatant> selectedTargets = new List<Combatant>();
 
@@ -64,9 +66,31 @@ public class BattleUI : MonoBehaviour
             skillPanel.gameObject.SetActive(false);
             selectedSkill =skill;
             battleManager.OnSkillSelected(skill);
-        });
-        // set button text
+        }); 
     }
+    if(!player.removeOnDefeat){
+    GameObject waitButton = Instantiate(skillButtonPrefab, skillPanel);
+        waitButton.GetComponentInChildren<TMP_Text>().text = "Wait";
+        Button clickWait = waitButton.GetComponent<Button>();
+        bool canWait = player.CanUseSkill(WaitAction);
+        clickWait.interactable = canWait;
+        clickWait.onClick.AddListener(()=>
+        {
+            skillPanel.gameObject.SetActive(false);
+            selectedSkill = WaitAction;
+            battleManager.OnSkillSelected(selectedSkill);
+        });
+    }
+    GameObject viewParty = Instantiate(skillButtonPrefab, skillPanel);
+        viewParty.GetComponentInChildren<TMP_Text>().text = "Check Ally Info";
+        Button partyView = viewParty.GetComponent<Button>();
+        partyView.interactable = true;
+        partyView.onClick.AddListener(()=>
+        {
+            skillPanel.gameObject.SetActive(false);
+            ShowParty();
+        });
+    
 }
     public void ShowTargets(Skill skill, List<Combatant> targets, TargetType targetType)
     {
@@ -121,7 +145,7 @@ public class BattleUI : MonoBehaviour
         }
         GameObject cancelButton = 
             Instantiate(skillButtonPrefab, targetPanel);
-            cancelButton.GetComponentInChildren<TMP_Text>().text = "cancel";
+            cancelButton.GetComponentInChildren<TMP_Text>().text = "Cancel";
         Button cancel = cancelButton.GetComponent<Button>();
         cancel.onClick.AddListener(() =>
 {       
@@ -131,6 +155,78 @@ public class BattleUI : MonoBehaviour
         });
     }
 
+    public void ShowParty()
+    {
+        skillPanel.gameObject.SetActive(true);
+        ClearPanel(skillPanel);
+        foreach(var combatant in battleManager.combatants)
+        {
+            if(combatant.isPlayerControlled)
+            {
+                GameObject button =
+            Instantiate(skillButtonPrefab, skillPanel);
+        button.GetComponentInChildren<TMP_Text>().text = combatant.character.characterName;
+            Button stats = button.GetComponent<Button>();
+            stats.onClick.AddListener(()=>
+            {
+                ShowStats(combatant);
+            });
+            }
+        }
+        GameObject cancelButton = 
+            Instantiate(skillButtonPrefab, skillPanel);
+            cancelButton.GetComponentInChildren<TMP_Text>().text = "Return";
+        Button cancel = cancelButton.GetComponent<Button>();
+        cancel.onClick.AddListener(() =>
+        {       
+        ClearPanel(LogPanel);
+        ShowSkills(currentCombatant);
+        });
+
+    }
+
+    public void ShowStats(Combatant combatant)
+    {
+        ClearPanel(LogPanel);
+        string StatInfo = $"{combatant.character.characterName}<br>"
+        +$"hp: {combatant.currentHP}/{combatant.GetModifiedStat(StatType.MaxHP)}"
+        +$", SP: {combatant.currentSP}/{combatant.GetModifiedStat(StatType.MaxSP)}<br>"
+        +$"Str: {combatant.GetModifiedStat(StatType.Strength)}, Mag: {combatant.GetModifiedStat(StatType.Magic)}, "
+        +$"Spd: {combatant.GetModifiedStat(StatType.Speed)}<br>"
+        +$"Def: {combatant.GetModifiedStat(StatType.Defense)}, Res: {combatant.GetModifiedStat(StatType.Resistance)}, "
+        +$"Move: {combatant.GetModifiedStat(StatType.Move)}<br>"
+        +$"Skill: {combatant.GetModifiedStat(StatType.Skill)}, Luck: {combatant.GetModifiedStat(StatType.Luck)}";
+
+        GameObject Log = Instantiate(combatLogPrefab, LogPanel);
+        Log.GetComponentInChildren<TMP_Text>().text = StatInfo;
+        Button viewCombatStats = Log.GetComponent<Button>();
+        viewCombatStats.onClick.AddListener(()=>
+        {
+            ClearPanel(LogPanel);
+            ShowCombatStats(combatant);
+        });
+    }
+
+    public void ShowCombatStats(Combatant combatant)
+    {
+        ClearPanel(LogPanel);
+        string StatInfo = $"{combatant.character.characterName}<br>"
+        +$"hp: {combatant.currentHP}/{combatant.GetModifiedStat(StatType.MaxHP)}"
+        +$", SP: {combatant.currentSP}/{combatant.GetModifiedStat(StatType.MaxSP)}<br>"
+        +$"Hit: {combatant.GetModifiedCombatStat(StatType.Accuracy)}, Crit: {combatant.GetModifiedCombatStat(StatType.CritChance)}<br>"
+        +$"Avoid: {combatant.GetModifiedCombatStat(StatType.Evasion)}, "
+        +$"Dodge: {combatant.GetModifiedCombatStat(StatType.CritAvoid)}<br>"
+        +$"ActionSpeed: {combatant.GetModifiedCombatStat(StatType.ActionSpeed)}";
+
+        GameObject Log = Instantiate(combatLogPrefab, LogPanel);
+        Log.GetComponentInChildren<TMP_Text>().text = StatInfo;
+        Button viewStats = Log.GetComponent<Button>();
+        viewStats.onClick.AddListener(()=>
+        {
+            ClearPanel(LogPanel);
+            ShowStats(combatant);
+        });
+    }
     public bool IsTargetable(TargetType targetType)
     {
         switch(targetType)

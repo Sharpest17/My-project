@@ -769,6 +769,7 @@ MonoBehaviour:
   combatLogPrefab: {fileID: 2097487842921528501, guid: 07f04c9eb6604f342a4291990499c2f8, type: 3}
   currentState: 0
   selectedSkill: {fileID: 0}
+  WaitAction: {fileID: 11400000, guid: 4da1e6329a9106345a42c47e618a339d, type: 2}
 --- !u!224 &623184118
 RectTransform:
   m_ObjectHideFlags: 0
@@ -897,9 +898,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CurrentState: 0
   playerParty:
-  - {fileID: 11400000, guid: 5b593a1335d175e4191e87f558a07271, type: 2}
-  - {fileID: 11400000, guid: 07a47b7c1cc654240acb80a7d07e8050, type: 2}
-  - {fileID: 11400000, guid: 956a5d8aeb136db4a82dae8a5ae13f98, type: 2}
   - {fileID: 11400000, guid: 36a9ecd39f572e9428583e3fe013a4d8, type: 2}
   testEncounter: {fileID: 11400000, guid: 4e5c86f405efa104387c09b6cf35e2a7, type: 2}
   worldManager: {fileID: 1980298456}
