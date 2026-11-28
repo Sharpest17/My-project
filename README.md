@@ -17,6 +17,7 @@ This project focuses on building an extensible combat architecture designed arou
 - Enemy AI with intent-based decision making
 - Team resource management (SP/TP)
 - Battle UI with skill selection and targeting
+- Menu UI that allows for viewing and managing a Team of Units
 
 ## Technologies
 
