@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Power Bounce
   m_EditorClassIdentifier: 
   skillName: Power Bounce
-  power: 3
+  power: 10
   attackingStat: 2
   defendStat: 4
   targetType: 1
   actionValueMultiplier: 1
-  baseHit: 75
+  baseHit: 65
   baseCrit: 15
   spCost: 5
   tpCost: 3

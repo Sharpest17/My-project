@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e22dde1dae15342b7fb7570f8b7382, type: 3}
   m_Name: PowerBounce
   m_EditorClassIdentifier: 
-  bounceCount: 4
+  bounceCount: 5
   targetAll: 0

@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ca27ce2e0a223b4384aaca22159b818, type: 3}
   m_Name: Lifesteal
   m_EditorClassIdentifier: 
+  ModifierName: 
   hooks: 
   tags: 
+  description: 
+  statModifiers: []
+  combatStatModifiers: []

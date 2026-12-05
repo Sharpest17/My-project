@@ -36,6 +36,7 @@ public class Combatant
     [SerializeField] private int baseMaxHP;
     [SerializeField] private int baseMaxSP;
 
+    public List<Equipment> equipment;
     public List<Skill> skills => character.skills;
     public List<StatusEffect> statusEffects;
 
@@ -71,6 +72,14 @@ public class Combatant
             instance.owner = this;
             passives.Add(instance);
         }
+        equipment = new List<Equipment>();
+
+        foreach (var item in character.equipment)
+        {
+        Equipment instance = Object.Instantiate(item);
+        instance.owner = this;
+        equipment.Add(instance);
+        }   
         hasActed = false;
     }
 
@@ -96,7 +105,7 @@ public class Combatant
     //Debug.Log($"Requested combat stat: {stat}, base value is {value}");
 
     StatContext ctx = new StatContext(this, stat, value);
-
+    BattleManager.Instance.modifierManager.ModifyStat(ctx);
     BattleManager.Instance.modifierManager.Broadcast(HookType.ModifyStat, ctx);
 
     return Mathf.RoundToInt(ctx.GetFinal());
@@ -118,7 +127,7 @@ public class Combatant
     //Debug.Log($"Requested combat stat: {stat}, base value is {value}");
 
     CombatStatContext ctx = new CombatStatContext(this, stat, value);
-
+    BattleManager.Instance.modifierManager.ModifyCombatStat(ctx);
     BattleManager.Instance.modifierManager.Broadcast(HookType.ModifyCombatStat, ctx);
 
     return ctx.value;
@@ -179,6 +188,7 @@ public class Combatant
     List<CombatModifier> all = new List<CombatModifier>();
     all.AddRange(statusEffects);
     all.AddRange(passives);
+    all.AddRange(equipment);
     return all;
     }
 

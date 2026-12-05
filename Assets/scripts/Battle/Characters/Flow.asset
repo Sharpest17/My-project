@@ -25,9 +25,17 @@ MonoBehaviour:
   baseMove: 7
   maxSP: 15
   skills:
+  - {fileID: 11400000, guid: 3640088a5dd08634e95c7cb43a69d912, type: 2}
+  - {fileID: 11400000, guid: ab59fbc5445b24842ad19bf289415d6d, type: 2}
   - {fileID: 11400000, guid: 3ec4ed6527333f14eacf24ae4741ccca, type: 2}
   - {fileID: 11400000, guid: b23cdbb76dcd69444a0fd9721d15ad0b, type: 2}
+  learnedSkills:
   - {fileID: 11400000, guid: a076a158c3a3a7f4c9b555f6dda8b979, type: 2}
-  - {fileID: 11400000, guid: ab59fbc5445b24842ad19bf289415d6d, type: 2}
+  - {fileID: 11400000, guid: 11a1617249018f14092908c41f7843b0, type: 2}
   passives:
+  - {fileID: 11400000, guid: 5b02f28e87cc6e146bba2cebe5fd0307, type: 2}
   - {fileID: 11400000, guid: 4d4c2258a9044814ebebeff12b7c2654, type: 2}
+  learnedPassives:
+  - {fileID: 11400000, guid: 54427f90cd7d5644d8fffac7ee1f5dd9, type: 2}
+  equipment:
+  - {fileID: 11400000, guid: a2978e3f0d56208499108d6a1261d9dc, type: 2}

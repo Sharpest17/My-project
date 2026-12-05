@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 
 public class GameManager : MonoBehaviour
@@ -7,12 +8,15 @@ public class GameManager : MonoBehaviour
     public enum GameState
     {
         Exploration,
-        Battle
+        Battle,
+        Menu
     }
 
     public GameState CurrentState;
 
     public List<Character> playerParty;
+
+    public List<Equipment> partyEquipment;
 
     private EncounterTrigger currentEncounter;
 
@@ -20,9 +24,12 @@ public class GameManager : MonoBehaviour
 
     public Encounter testEncounter;
 
+    public PlayerInput playerInput;
+
     [Header("Managers")]
     public WorldManager worldManager;
     public BattleManager battleManager;
+    public MenuManager menuManager;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,7 +47,9 @@ public class GameManager : MonoBehaviour
     CurrentState = GameState.Exploration;
     worldManager.enabled = true;
     battleManager.enabled = false;
+    menuManager.enabled = false;
     Debug.Log("Entered Exploration mode");
+    playerInput.SwitchCurrentActionMap("Player");
 }
 
     public void EndEncounter(bool playersWon)
@@ -69,5 +78,21 @@ public void EnterBattle(Encounter encounter, EncounterTrigger trigger)
     );
     Debug.Log("Entered Battle mode");
 }
+
+public void EnterMenu()
+    {
+        CurrentState = GameState.Menu;
+        worldManager.enabled = false;
+        battleManager.enabled = false;
+        menuManager.enabled = true;
+
+        Debug.Log("entered menu");
+        playerInput.SwitchCurrentActionMap("UI");
+    }
+
+public void ExitMenu()
+    {
+        menuManager.EndMenu();
+    }
 
 }

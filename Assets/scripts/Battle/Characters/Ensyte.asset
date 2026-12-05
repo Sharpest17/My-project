@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dd564fbf13ab664c9b7a5e513ad3324, type: 3}
+  m_Name: Ensyte
+  m_EditorClassIdentifier: 
+  characterName: Ensyte
+  isPlayerControlled: 1
+  baseMaxHP: 44
+  baseStrength: 9
+  baseMagic: 9
+  baseDefense: 13
+  baseResistance: 8
+  baseSpeed: 7
+  baseSkill: 6
+  baseLuck: 16
+  baseMove: 17
+  maxSP: 15
+  skills:
+  - {fileID: 11400000, guid: f858d8031c630b94f86a0c62c031d5eb, type: 2}
+  - {fileID: 11400000, guid: 9327bcace8d12f84588e02c694562248, type: 2}
+  - {fileID: 11400000, guid: 1452950e2e8ad5540accc297db25f204, type: 2}
+  learnedSkills:
+  - {fileID: 11400000, guid: eb8c2798291c0b94c80785d7b49d7d2a, type: 2}
+  - {fileID: 11400000, guid: ba30b59691300254e9f48ed4dda84368, type: 2}
+  - {fileID: 11400000, guid: b862f6d8303829f40bf85430f2f30499, type: 2}
+  - {fileID: 11400000, guid: e29a03c2dfac6fa46966d219daf4300e, type: 2}
+  passives:
+  - {fileID: 11400000, guid: 89a0ec6edee9ae84498e4850f6d0038e, type: 2}
+  learnedPassives: []
+  equipment:
+  - {fileID: 11400000, guid: 6eda133e7af60a34f992134f1557823d, type: 2}
+  - {fileID: 11400000, guid: 28b0b770002f639499008df9ea181132, type: 2}

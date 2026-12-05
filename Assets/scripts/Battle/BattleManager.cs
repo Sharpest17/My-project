@@ -4,7 +4,6 @@ using System.Linq;
 
 public class BattleManager : MonoBehaviour
 {
-    public GameManager gameManager;
     public bool battleActive = false;
     public Combatant currentCombatant;
 
@@ -39,9 +38,8 @@ public void EndBattle(bool playersWon)
     // Reset battle state if needed
         teams.Clear();
         battleUI.ClearCombatHUD();
-        GameManager.Instance.EndEncounter(playersWon);
         currentCombatant = null;
-        gameManager.EnterExploration();
+        GameManager.Instance.EndEncounter(playersWon);
     }
 
  void Awake()
@@ -280,7 +278,7 @@ private void UseSkill(Combatant user, Skill skill, List<Combatant> targets)
     //user.TriggerCooldown(skill);
 
     //modifierManager.Broadcast(HookType.SkillUsed, ctx);
-    SkillContext skillCtx = new SkillContext(user, skill);
+    SkillContext skillCtx = new SkillContext(user, skill, targets);
 
     modifierManager.Broadcast(HookType.UseSkill, skillCtx);
 
@@ -297,7 +295,7 @@ private void UseSkill(Combatant user, Skill skill, List<Combatant> targets)
 public void TriggerSkill(Combatant user, Skill skill, List<Combatant> targets)
 {
 
-    SkillContext skillCtx = new SkillContext(user, skill);
+    SkillContext skillCtx = new SkillContext(user, skill, targets);
 
     modifierManager.Broadcast(HookType.TriggerSkill, skillCtx);
 

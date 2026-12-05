@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class SkillContext : CombatContext
 {
@@ -27,9 +28,11 @@ public class SkillContext : CombatContext
 
     public SkillContext(
         Combatant attacker,
-        Skill skill)
+        Skill skill,
+        List<Combatant> targets)
     {
         this.attacker = attacker;
         this.skill = skill;
+        this.targets = targets;
     }
 }

@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 895c5b6106e3b9642a7f659cc1963d49, type: 3}
   m_Name: ViolentStride
   m_EditorClassIdentifier: 
+  ModifierName: Violent Stride
   hooks: 
   tags: 
+  description: crits chance and crit damage from/against the user is increased
+  statModifiers: []
+  combatStatModifiers: []
   CritMod: 15
   CritBonusMod: 0.5

@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a617d4011375cc644aec84355c89f25f, type: 3}
   m_Name: bladesworn
   m_EditorClassIdentifier: 
+  ModifierName: Blade Sworn
   hooks: 
   tags: 
+  description: each turn, utter the next oath, on the 7th turn, cut all foes
+  statModifiers: []
+  combatStatModifiers: []
   oath: 0
   triggerable: {fileID: 11400000, guid: ee919ad691223314ab38ce2b3667efcf, type: 2}

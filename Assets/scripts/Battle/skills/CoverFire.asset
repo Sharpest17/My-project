@@ -22,7 +22,7 @@ MonoBehaviour:
   baseCrit: 15
   spCost: 0
   tpCost: 0
-  tags: 32
+  tags: 48
   intents: 1
   damageType: 1
   skillTip: fire at a random enemy

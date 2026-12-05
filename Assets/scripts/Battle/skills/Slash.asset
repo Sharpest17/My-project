@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fafae1c3e753d842ad1e0fda6565e29, type: 3}
+  m_Name: Slash
+  m_EditorClassIdentifier: 
+  skillName: cross blades
+  power: 3
+  attackingStat: 1
+  defendStat: 3
+  targetType: 1
+  actionValueMultiplier: 1
+  baseHit: 80
+  baseCrit: 10
+  spCost: 0
+  tpCost: 0
+  tags: 9
+  intents: 1
+  damageType: 2
+  skillTip: a 2 hit slash basic attack
+  effects:
+  - {fileID: 11400000, guid: 416004f2dc57e084e9309796587493a2, type: 2}
+  - {fileID: 11400000, guid: 0dbb008debd6eba409bd72a03291c1ef, type: 2}

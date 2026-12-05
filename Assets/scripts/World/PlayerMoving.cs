@@ -12,11 +12,27 @@ public class PlayerMoving : MonoBehaviour
     private Vector2 moveInput;
     public float moveSpeed = 5f;
 
+    public GameManager gameManager;
+
     // Update is called once per frame
-    void OnMove(InputValue value)
+    public void Move(InputAction.CallbackContext context)
 {
-    moveInput = value.Get<Vector2>();
+    moveInput = context.ReadValue<Vector2>();
 }
+    public void Menu(InputAction.CallbackContext context)
+{
+    if (context.performed)
+    {
+        gameManager.EnterMenu();
+    }
+}
+    public void ExitMenu(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            gameManager.ExitMenu();
+        }
+    }
 
     private void Update()
     {

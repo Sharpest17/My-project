@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d11d473a9870924469606b92909a8a19, type: 3}
   m_Name: TenonPassive
   m_EditorClassIdentifier: 
+  ModifierName: The Sun Scrapper
   hooks: 
   tags: 
+  description: hitting summons with percussive maintenance triggers unique effects
+  statModifiers: []
+  combatStatModifiers: []
   pMain: {fileID: 11400000, guid: 8d3f9c04a52c5064f9a6239048a55025, type: 2}
   Scrap: {fileID: 11400000, guid: f84e15c0171a0ee4bbc9848e991f2bbf, type: 2}
   Scrapping: {fileID: 11400000, guid: c32a0ba95c847b94aa8a14175b40ca65, type: 2}

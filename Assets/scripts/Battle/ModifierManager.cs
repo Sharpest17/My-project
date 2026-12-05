@@ -20,4 +20,29 @@ public class ModifierManager
             }
         }
     }
+
+    public void ModifyStat(StatContext ctx)
+    {
+    foreach (var c in combatants)
+        foreach (var mod in c.GetAllModifiers())
+            {
+                if (ctx.character == c.character)
+                {
+                mod.ModifyStat(ctx);
+                }
+            }
+            
+    }
+
+    public void ModifyCombatStat(CombatStatContext ctx)
+    {
+    foreach (var c in combatants)
+        foreach (var mod in c.GetAllModifiers())
+            {
+                 if (ctx.character == c.character)
+                {
+                mod.ModifyCombatStat(ctx);
+                }
+            }
+    }
 }

@@ -12,6 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde8e2a46a39fec439f874c4e55b967e, type: 3}
   m_Name: Amazing
   m_EditorClassIdentifier: 
+  ModifierName: Amazing
   hooks: 
   tags: 
+  description: gains charge with each crit, at 5 charge, the next use of the prestige
+    is free
+  statModifiers: []
+  combatStatModifiers: []
   enhanced: {fileID: 11400000, guid: dc98c2af0555508418930509d9969904, type: 2}

@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51bae38d0ec26734e8f83112a2526860, type: 3}
   m_Name: CloseSave
   m_EditorClassIdentifier: 
+  ModifierName: Close Save
   hooks: 01000000
   tags: 
+  description: 
+  statModifiers: []
+  combatStatModifiers: []
